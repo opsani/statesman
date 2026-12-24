@@ -6,12 +6,12 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
     - name: Output Python version
       id: python-version
       run: |
         echo "::set-output name=python-version::$(cat .python-version)"
-    - uses: actions/setup-python@v4
+    - uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v4.9.1
       with:
         python-version: ${{ steps.python-version.outputs.python-version }}
         architecture: x64
@@ -20,7 +20,7 @@ jobs:
         pip install poetry==1.7.0
         poetry config virtualenvs.in-project true
     - name: Set up cache
-      uses: actions/cache@v3
+      uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3.5.0
       with:
         path: .venv
         key: venv-${{ runner.os }}-poetry-${{ hashFiles('**/poetry.lock') }}
